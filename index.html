@@ -65,6 +65,7 @@
             --accent-hover: #4338ca;
             --border: #e5e7eb;         /* 极淡的边框线 */
             --border-light: #f3f4f6;
+            --pdf-font-size: 12pt;     /* 导出 PDF 时的正文字号（12pt = 16px，与默认预览一致） */
         }
 
         * {
@@ -141,6 +142,234 @@
 
         .export-btn:active {
             background-color: #f3f4f6;
+        }
+
+        .export-btn[aria-expanded="true"] {
+            border-color: var(--accent);
+            color: var(--accent);
+            background-color: #eef2ff;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* PDF 导出设置浮层 */
+        .pdf-export-wrap {
+            position: relative;
+        }
+
+        .pdf-popover {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 304px;
+            padding: 1rem;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 10px -4px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+        }
+
+        .pdf-popover[hidden] {
+            display: none;
+        }
+
+        .pdf-popover-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.85rem;
+        }
+
+        .pdf-popover-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .pdf-reset-btn {
+            background: transparent;
+            border: none;
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 0.15rem 0.35rem;
+            border-radius: 4px;
+            transition: background-color 0.15s ease, opacity 0.15s ease;
+        }
+
+        .pdf-reset-btn:hover:not(:disabled) {
+            background-color: #eef2ff;
+        }
+
+        .pdf-reset-btn:disabled {
+            color: var(--text-muted);
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .pdf-size-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .pdf-size-label {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-editor);
+        }
+
+        .pdf-input-group {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .pdf-input-group input[type="number"] {
+            width: 62px;
+            padding: 0.25rem 0.45rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+            color: var(--text-main);
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .pdf-input-group input[type="number"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
+        }
+
+        .pdf-unit {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            user-select: none;
+        }
+
+        .pdf-range {
+            width: 100%;
+            margin: 0.25rem 0 0.75rem;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .pdf-presets {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.4rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .pdf-preset-btn {
+            padding: 0.32rem 0.2rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #ffffff;
+            color: var(--text-editor);
+            font-size: 0.78rem;
+            font-family: inherit;
+            font-variant-numeric: tabular-nums;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pdf-preset-btn:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .pdf-preset-btn.active {
+            border-color: var(--accent);
+            background: #eef2ff;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .pdf-sample {
+            height: 86px;
+            padding: 0.6rem 0.75rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f9fafb;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-size: var(--pdf-font-size, 12pt);
+            line-height: 1.45;
+        }
+
+        .pdf-sample-heading {
+            font-size: 1.25em;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 0.15em;
+        }
+
+        .pdf-sample-body {
+            color: var(--text-editor);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pdf-hint {
+            font-size: 0.75rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+
+        .pdf-popover-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+
+        .pdf-action-btn {
+            padding: 0.45rem 0.85rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pdf-action-btn:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .pdf-action-btn.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .pdf-action-btn.primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
         }
 
         /* 全局提示条（依赖缺失、渲染失败等不可静默的错误） */
@@ -398,8 +627,25 @@
             }
         }
 
+        @media (max-width: 600px) {
+            .pdf-popover {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                right: auto;
+                transform: translate(-50%, -50%);
+                width: min(320px, calc(100vw - 2rem));
+                max-height: calc(100vh - 2rem);
+                overflow-y: auto;
+            }
+        }
+
         /* 打印/导出 PDF 的专属优化样式 */
         @media print {
+            /* 仅在打印媒体中缩放根字号：rem 标题/间距、em 代码与 ex 公式自动按比例同步缩放 */
+            html {
+                font-size: var(--pdf-font-size, 12pt) !important;
+            }
             html, body, main, .preview-container, #preview {
                 display: block !important;
                 height: auto !important;
@@ -408,7 +654,7 @@
                 margin: 0 !important;
                 padding: 0 !important;
             }
-            header, .editor-container, .pane-header, .export-btn, .notice, #editor-mirror {
+            header, .editor-container, .pane-header, .export-btn, .notice, #editor-mirror, .pdf-popover {
                 display: none !important;
             }
             .preview-container {
@@ -450,7 +696,7 @@
             <h1>Markdown & LaTeX Editor</h1>
             <span class="subtitle">Markdown & LaTeX 渲染引擎 by 希子</span>
         </div>
-        <div style="display: flex; gap: 0.5rem;">
+        <div class="header-actions">
             <button id="open-btn" class="export-btn" aria-label="打开本地 Markdown 文件" title="打开本地 .md 文件">
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4-4m0 0L8 12m4-4v12"></path></svg>
                 打开
@@ -463,10 +709,56 @@
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                 导出为图片
             </button>
-            <button id="export-btn" class="export-btn" aria-label="通过打印导出 PDF" title="通过浏览器打印对话框另存为 PDF">
-                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                导出为 PDF
-            </button>
+            <div class="pdf-export-wrap">
+                <button id="export-btn" class="export-btn"
+                        aria-label="导出为 PDF 设置"
+                        aria-haspopup="dialog"
+                        aria-expanded="false"
+                        aria-controls="pdf-popover"
+                        title="设置字号并通过浏览器打印对话框另存为 PDF">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    导出为 PDF
+                </button>
+
+                <div id="pdf-popover" class="pdf-popover" role="dialog" aria-label="PDF 导出设置" hidden>
+                    <div class="pdf-popover-header">
+                        <span class="pdf-popover-title">PDF 导出设置</span>
+                        <button type="button" id="pdf-reset-btn" class="pdf-reset-btn">恢复默认</button>
+                    </div>
+
+                    <div class="pdf-size-row">
+                        <label for="pdf-font-input" class="pdf-size-label">正文字号</label>
+                        <div class="pdf-input-group">
+                            <input type="number" id="pdf-font-input" min="8" max="24" step="0.5" value="12" aria-label="PDF 正文字号（pt）">
+                            <span class="pdf-unit">pt</span>
+                        </div>
+                    </div>
+
+                    <input type="range" id="pdf-font-range" class="pdf-range" min="8" max="24" step="0.5" value="12" aria-label="调整 PDF 正文字号">
+
+                    <div class="pdf-presets" role="group" aria-label="常用字号预设">
+                        <button type="button" class="pdf-preset-btn" data-size="9" title="小五 (9pt)">9pt</button>
+                        <button type="button" class="pdf-preset-btn" data-size="10">10pt</button>
+                        <button type="button" class="pdf-preset-btn" data-size="10.5" title="五号 (10.5pt)">10.5pt</button>
+                        <button type="button" class="pdf-preset-btn" data-size="11">11pt</button>
+                        <button type="button" class="pdf-preset-btn" data-size="12" title="默认 / 小四 (12pt ≈ 16px)">12pt</button>
+                        <button type="button" class="pdf-preset-btn" data-size="14" title="四号 (14pt)">14pt</button>
+                        <button type="button" class="pdf-preset-btn" data-size="16" title="三号 (16pt)">16pt</button>
+                        <button type="button" class="pdf-preset-btn" data-size="18">18pt</button>
+                    </div>
+
+                    <div class="pdf-sample" aria-hidden="true">
+                        <div class="pdf-sample-heading">示例标题 Heading</div>
+                        <div class="pdf-sample-body">正文排版预览 Abc 123，公式与间距同步缩放。</div>
+                    </div>
+                    <p class="pdf-hint">仅作用于导出的 PDF，不影响编辑预览；标题、代码块与公式按比例同步缩放。</p>
+
+                    <div class="pdf-popover-actions">
+                        <button type="button" id="pdf-cancel-btn" class="pdf-action-btn">取消</button>
+                        <button type="button" id="pdf-confirm-btn" class="pdf-action-btn primary">确认导出 PDF</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -1186,10 +1478,160 @@ editor.addEventListener('input', () => {
             }
         });
 
-        // 导出为 PDF 功能（通过浏览器打印对话框另存为 PDF）
+        // ==========================================
+        // 导出为 PDF 功能（支持调整打印字号 + 本地持久化）
+        // ==========================================
+        const PDF_FONT_STORAGE_KEY = 'latex-editor:pdf-font-size';
+        const PDF_FONT_DEFAULT = 12;
+        const PDF_FONT_MIN = 8;
+        const PDF_FONT_MAX = 24;
+
+        const pdfExportWrap = document.querySelector('.pdf-export-wrap');
+        const pdfPopover = document.getElementById('pdf-popover');
+        const pdfFontInput = document.getElementById('pdf-font-input');
+        const pdfFontRange = document.getElementById('pdf-font-range');
+        const pdfResetBtn = document.getElementById('pdf-reset-btn');
+        const pdfCancelBtn = document.getElementById('pdf-cancel-btn');
+        const pdfConfirmBtn = document.getElementById('pdf-confirm-btn');
+        const pdfPresetBtns = Array.from(pdfPopover.querySelectorAll('.pdf-preset-btn'));
+
+        // 将任意输入规范化为 [8, 24] 区间内步进 0.5pt 的有效数值
+        const normalizePdfFontSize = (value) => {
+            if (value === null || value === undefined || String(value).trim() === '') {
+                return PDF_FONT_DEFAULT;
+            }
+            const parsed = Number(value);
+            if (!Number.isFinite(parsed)) return PDF_FONT_DEFAULT;
+            const clamped = Math.min(PDF_FONT_MAX, Math.max(PDF_FONT_MIN, parsed));
+            return Math.round(clamped * 2) / 2;
+        };
+
+        const restorePdfFontSize = () => {
+            try {
+                const raw = localStorage.getItem(PDF_FONT_STORAGE_KEY);
+                return raw === null ? PDF_FONT_DEFAULT : normalizePdfFontSize(raw);
+            } catch (err) {
+                console.warn('PDF 字号读取失败:', err);
+                return PDF_FONT_DEFAULT;
+            }
+        };
+
+        const savePdfFontSize = (size) => {
+            try {
+                localStorage.setItem(PDF_FONT_STORAGE_KEY, String(size));
+            } catch (err) {
+                console.warn('PDF 字号保存失败:', err);
+            }
+        };
+
+        let pdfFontSize = PDF_FONT_DEFAULT;
+
+        const applyPdfFontSize = (size, { persist = true, syncInput = true } = {}) => {
+            pdfFontSize = normalizePdfFontSize(size);
+            document.documentElement.style.setProperty('--pdf-font-size', `${pdfFontSize}pt`);
+            pdfFontRange.value = String(pdfFontSize);
+            if (syncInput) {
+                pdfFontInput.value = String(pdfFontSize);
+            }
+            for (const btn of pdfPresetBtns) {
+                const isActive = Number(btn.dataset.size) === pdfFontSize;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-pressed', String(isActive));
+            }
+            pdfResetBtn.disabled = pdfFontSize === PDF_FONT_DEFAULT;
+            if (persist) {
+                savePdfFontSize(pdfFontSize);
+            }
+        };
+
+        const openPdfPopover = () => {
+            pdfFontInput.value = String(pdfFontSize);
+            pdfPopover.hidden = false;
+            exportBtn.setAttribute('aria-expanded', 'true');
+            pdfConfirmBtn.focus();
+        };
+
+        const closePdfPopover = ({ restoreFocus = false } = {}) => {
+            if (pdfPopover.hidden) return;
+            pdfPopover.hidden = true;
+            exportBtn.setAttribute('aria-expanded', 'false');
+            if (restoreFocus) {
+                exportBtn.focus();
+            }
+        };
+
+        const triggerPdfExport = () => {
+            // 导出前将输入框内容规范化并落盘，避免手动输入未失焦导致偏差
+            applyPdfFontSize(pdfFontInput.value, { persist: true, syncInput: true });
+            closePdfPopover();
+            // 打印前确保公式已排版完成，并在下一帧唤起打印对话框，避免浮层画面残留在打印框后方
+            typesetMath().finally(() => requestAnimationFrame(() => window.print()));
+        };
+
+        // 页面加载即同步已保存字号，即使用户直接按 Ctrl/Cmd+P 打印也能生效
+        applyPdfFontSize(restorePdfFontSize(), { persist: false });
+
         exportBtn.addEventListener('click', () => {
-            // 打印前确保公式已排版完成，否则打印出来的是公式源码
-            typesetMath().finally(() => window.print());
+            if (pdfPopover.hidden) {
+                openPdfPopover();
+            } else {
+                closePdfPopover({ restoreFocus: true });
+            }
+        });
+
+        pdfFontRange.addEventListener('input', () => {
+            applyPdfFontSize(pdfFontRange.value);
+        });
+
+        pdfFontInput.addEventListener('input', () => {
+            const parsed = parseFloat(pdfFontInput.value);
+            if (Number.isFinite(parsed) && parsed >= PDF_FONT_MIN && parsed <= PDF_FONT_MAX) {
+                applyPdfFontSize(parsed, { persist: true, syncInput: false });
+            }
+        });
+
+        const commitPdfFontInput = () => {
+            applyPdfFontSize(pdfFontInput.value, { persist: true, syncInput: true });
+        };
+
+        pdfFontInput.addEventListener('change', commitPdfFontInput);
+        pdfFontInput.addEventListener('blur', commitPdfFontInput);
+        pdfFontInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                triggerPdfExport();
+            }
+        });
+
+        for (const btn of pdfPresetBtns) {
+            btn.addEventListener('click', () => {
+                applyPdfFontSize(btn.dataset.size);
+            });
+        }
+
+        pdfResetBtn.addEventListener('click', () => {
+            applyPdfFontSize(PDF_FONT_DEFAULT);
+        });
+
+        pdfCancelBtn.addEventListener('click', () => {
+            closePdfPopover({ restoreFocus: true });
+        });
+
+        pdfConfirmBtn.addEventListener('click', triggerPdfExport);
+
+        // 点击浮层外部关闭
+        document.addEventListener('click', (event) => {
+            if (!pdfPopover.hidden && !pdfExportWrap.contains(event.target)) {
+                closePdfPopover();
+            }
+        });
+
+        // 按 Esc 关闭浮层并将焦点归还触发按钮
+        window.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !pdfPopover.hidden) {
+                event.preventDefault();
+                closePdfPopover({ restoreFocus: true });
+            }
         });
 
         // MathJax 加载完成的信号，避免用固定延时猜测就绪时机
