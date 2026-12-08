@@ -653,6 +653,9 @@
                 position: static !important;
                 margin: 0 !important;
                 padding: 0 !important;
+                /* 背景必须是白色：预览容器只覆盖到正文末尾，
+                   否则最后一页正文之后会露出页面底色，形成大片灰色块 */
+                background: #ffffff !important;
             }
             header, .editor-container, .pane-header, .export-btn, .notice, #editor-mirror, .pdf-popover {
                 display: none !important;
@@ -665,6 +668,8 @@
             }
             #preview {
                 color: black !important;
+                /* 超长单词/链接不应撑破页宽（否则浏览器会把整页强制缩小） */
+                overflow-wrap: break-word !important;
             }
             /* 核心修复：去除首个元素（如标题）的顶部边距，防止 PDF 首页顶部大片留白 */
             #preview > :first-child {
@@ -683,6 +688,13 @@
             #preview mjx-container[jax="SVG"] > svg {
                 max-width: 100% !important;
                 height: auto !important;
+            }
+            /* MathJax 会为无障碍读屏生成一份 assistive MathML。它平时被视觉隐藏，
+               但在打印布局中仍按公式原始宽度参与排版：只要行内公式超宽，页面就会
+               横向溢出，浏览器为保证内容装得下会把整页等比缩小，PDF 里的正文和
+               公式便一起变小。打印时隐藏它，只保留可见的 SVG 公式。 */
+            #preview mjx-assistive-mml {
+                display: none !important;
             }
             #preview mjx-container[display="true"] {
                 overflow: visible !important;
