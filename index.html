@@ -676,6 +676,18 @@
                 break-inside: avoid;
                 page-break-inside: avoid;
             }
+            /* 长公式适配页宽：MathJax 3 的 SVG 输出无法自动换行，而屏幕上的横向滚动
+               在纸面上不存在，超宽部分会被页边距直接裁掉。公式 SVG 自带 viewBox，
+               限制最大宽度并让高度按比例自动计算，即可在打印排版时按实际可印宽度
+               等比缩小（与纸张大小、页边距、正文字号无关）；宽度未超出的公式不受影响。 */
+            #preview mjx-container[jax="SVG"] > svg {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+            #preview mjx-container[display="true"] {
+                overflow: visible !important;
+                padding-bottom: 0 !important;
+            }
             /* 防止内嵌 SVG 在打印时超出单页可印高度而产生大块异常空白 */
             #preview svg:not(mjx-container svg) {
                 max-height: 230mm;
